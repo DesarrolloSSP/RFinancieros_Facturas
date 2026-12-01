@@ -14,7 +14,6 @@ namespace RFinancieros_Facturas
 {
     public partial class Captura : System.Web.UI.Page
     {
-        //
         public int Id;
         dbFacturasFinancierosEntities ctx = new dbFacturasFinancierosEntities();
         protected void Page_Load(object sender, EventArgs e)
@@ -27,19 +26,20 @@ namespace RFinancieros_Facturas
                 LlenarAreas();
                 LlenarTipoGasto();
                 LlenarCapturistas();
-                
             }
         }
 
-        protected void MostrarEgreso()
+        protected void MostrarControlesAdmin()
         {
             if (User.IsInRole("Administrador"))
             {
                 PanelEgreso.Visible = true;
+                ddlestatus.Enabled = true;
             }
             else
             {
                 PanelEgreso.Visible = false;
+                ddlestatus.Enabled = false;
             }
 
         }
@@ -131,28 +131,10 @@ namespace RFinancieros_Facturas
             {
                 _ = ex.Message;
             }
+
         }
 
 
-
-        //public void llenarstatus()
-        //{
-        //    try
-        //    {
-        //        SqlConnection conectar = new ConectarSqlServer().conectarSQL();
-        //        SqlCommand cmd = new SqlCommand("[sel_status]", conectar);
-        //        cmd.CommandType = CommandType.StoredProcedure;
-        //        SqlDataAdapter adapter = new SqlDataAdapter(cmd);
-        //        DataTable dt = new DataTable();
-        //        adapter.Fill(dt);
-        //        ddlestatus.DataSource = dt;
-        //        ddlestatus.DataBind();
-        //        conectar.Close();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //    }
-        //}
 
         protected void Gvfacturas_RowDataBound(object sender, GridViewRowEventArgs e)
         {
@@ -170,42 +152,6 @@ namespace RFinancieros_Facturas
                 }
             }
         }
-
-
-
-        //public static string TotalImporteOdp(string odp)
-        //{
-        //    try
-        //    {
-        //        using (SqlConnection conectar = new ConectarSqlServer().conectarSQL())
-        //        using (SqlCommand cmd = new SqlCommand("sel_total_odp", conectar))
-        //        {
-        //            cmd.CommandType = CommandType.StoredProcedure;
-
-        //            cmd.Parameters.Add("@odp", SqlDbType.VarChar, 50).Value =
-        //                string.IsNullOrWhiteSpace(odp) ? (object)DBNull.Value : odp.Trim();
-
-        //            object resultado = cmd.ExecuteScalar();
-
-        //            if (resultado == null || resultado == DBNull.Value)
-        //            {
-        //                return "Importe Total por Odp(" + odp + "): N/A";
-        //            }
-
-        //            decimal total = Convert.ToDecimal(resultado);
-
-        //            return "Importe Total por Odp(" + odp + "): " +
-        //                   total.ToString("C");
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-
-        //       // throw;
-
-
-        //    }
-        //}
 
 
         public static string TotalImporteOdp(string odp)
@@ -424,163 +370,155 @@ namespace RFinancieros_Facturas
             {
                 _ = ex.Message;
             }
+
         }
 
-        //protected void Btnguardar_Click(object sender, EventArgs e)
-        //{
-        //    try
-        //    {
-        //        if (ValidaDatos())
-        //        {
-        //            string sr;
-        //            if (chkdevol.Checked)
-        //            {
-        //                sr = "Devolucion";
-        //            }
-        //            else
-        //            {
-        //                sr = ddlestatus.SelectedItem.Text;
-        //            }
-
-
-
-        //            SqlConnection conectar = new ConectarSqlServer().conectarSQL();
-        //            SqlCommand cmd = new SqlCommand("[upd_datos_factura]", conectar)
-        //            {
-        //                CommandType = CommandType.StoredProcedure
-        //            };
-        //            cmd.Parameters.AddWithValue("@id", Session["Id"]);
-        //            cmd.Parameters.AddWithValue("@idarea", Convert.ToInt32(ddlareas.SelectedValue));
-        //            cmd.Parameters.AddWithValue("@idtctipopago", Convert.ToInt32(ddlTipopago.SelectedValue));
-        //            cmd.Parameters.AddWithValue("@no", tbordpag.Text.Trim());
-        //            cmd.Parameters.AddWithValue("@fif", tbfolint.Text.Length == 0 ? "" : tbfolint.Text.Trim());
-        //            cmd.Parameters.AddWithValue("@motivo", tbMotivo.Text.Length == 0 ? "" : tbMotivo.Text.Trim());
-        //            cmd.Parameters.AddWithValue("@fecdev", Convert.ToDateTime(tbfecdev.Text.Trim()));
-        //            cmd.Parameters.AddWithValue("@fecrev", DateTime.Now);
-        //            cmd.Parameters.AddWithValue("@status", sr.Trim());
-        //            cmd.Parameters.AddWithValue("@foliosujeto", tbfolsuj.Text.Length == 0 ? 0 : Convert.ToInt32(tbfolsuj.Text));
-        //            cmd.Parameters.AddWithValue("@usuario", User.Identity.Name);
-        //            cmd.Parameters.AddWithValue("@cp", tbcp.Text.Length == 0 ? "" : tbcp.Text.Trim()); ;
-
-        //            int? idPartida = string.IsNullOrEmpty(ddlPartida.SelectedValue) ? (int?)null : Convert.ToInt32(ddlPartida.SelectedValue);
-        //            cmd.Parameters.AddWithValue("@idpartida", (object)idPartida ?? 0);
-
-
-        //            int? idContrato = string.IsNullOrEmpty(ddlNoContrato.SelectedValue) ? (int?)null : Convert.ToInt32(ddlNoContrato.SelectedValue);
-        //            cmd.Parameters.AddWithValue("@idcontrato", (object)idContrato ?? 0);
-
-
-        //            cmd.ExecuteScalar();
-        //            conectar.Close();
-        //            ddlareas.SelectedIndex = 0;
-        //            ddlestatus.SelectedIndex = 0;
-        //            tbMotivo.Text = "";
-        //            tbordpag.Text = "";
-        //            tbfolint.Text = "";
-
-        //            txtPartida.Text = "";
-        //            ddlPartida.SelectedIndex = 0;
-
-        //            ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('El registro ha sido actualizado: " + Session["Id"] + "','info')", true);
-        //            Panel1.Visible = false;
-
-        //        }
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _ = ex.Message;
-        //    }
-        //}
 
 
         protected void Btnguardar_Click(object sender, EventArgs e)
         {
             try
             {
-                if (ValidaDatos())
+                if (!ValidaDatos())
+                    return;
+
+                // Validar sesión
+                if (Session["Id"] == null)
                 {
-                    string Estado_;
-                    string Estreg_ = string.Empty;
-
-
-                    if (chkdevol.Checked)
-                    {
-                        Estado_ = "Devolucion";
-                    }
-                    else
-                    {
-                        Estado_ = ddlestatus.SelectedItem.Text;
-                    }
-
-                    tcstatus valor = ctx.tcstatus.AsNoTracking().Where(x => x.nombre == Estado_).FirstOrDefault();
-
-                    if (valor != null)
-                    {
-
-                        Estreg_ = valor.valor;
-                    }
-
-                    FacturaService servicio = new FacturaService();
-
-                    DateTime? fechaVentanilla = null;
-
-                    bool actualizado = servicio.ActualizarFactura(Convert.ToInt32(Session["Id"]),
-                    Convert.ToInt32(ddlareas.SelectedValue),
-                    Convert.ToInt32(ddlTipopago.SelectedValue),
-                    tbordpag.Text.Trim(),
-                    tbfolint.Text.Length == 0 ? "" : tbfolint.Text.Trim(),
-                    tbMotivo.Text.Length == 0 ? "" : tbMotivo.Text.Trim(),
-                    Convert.ToDateTime(tbfecdev.Text.Trim()),
-                    Estado_.Trim(),
-                    Estreg_,
-                    tbfolsuj.Text.Length == 0 ? 0 : Convert.ToInt32(tbfolsuj.Text),
-                    User.Identity.Name,
-                    tbcp.Text.Length == 0 ? "" : tbcp.Text.Trim(),
-                    string.IsNullOrEmpty(ddlPartida.SelectedValue) ? 0 : Convert.ToInt32(ddlPartida.SelectedValue),
-                    string.IsNullOrEmpty(ddlNoContrato.SelectedValue) ? 0 : Convert.ToInt32(ddlNoContrato.SelectedValue),
-                    string.IsNullOrWhiteSpace(txtFechaVentanilla.Text) ? (DateTime?)null : Convert.ToDateTime(txtFechaVentanilla.Text.Trim())
-
-
-                );
-
-                    if (actualizado)
-                    {
-                        ddlareas.SelectedIndex = 0;
-                        ddlestatus.SelectedIndex = 0;
-                        tbMotivo.Text = "";
-                        tbordpag.Text = "";
-                        tbfolint.Text = "";
-                        txtPartida.Text = "";
-                        ddlPartida.SelectedIndex = 0;
-
-                        ScriptManager.RegisterClientScriptBlock(
-                            this,
-                            this.GetType(), "VariableRegisteration", "alertame('El registro ha sido actualizado: " + Session["Id"] + "','success')", true
-                        );
-
-                        BuscarFacturas();
-                        Panel1.Visible = false;
-                        PanelEgreso.Visible = false;
-
-                    }
-                    else
-                    {
-                        ScriptManager.RegisterClientScriptBlock(
-                           this,
-                           this.GetType(), "VariableRegisteration", "alertame('No fué posible completar el proceso de guardado, intente de nuevo: " + Session["Id"] + "','warning')", true
-                       );
-
-                    }
+                    MostrarMensaje("La sesión ha expirado. Seleccione nuevamente la factura.", "warning");
+                    return;
                 }
+
+                int idFactura;
+
+                if (!int.TryParse(Session["Id"].ToString(), out idFactura))
+                {
+                    MostrarMensaje("No se pudo identificar la factura seleccionada.", "warning");
+                    return;
+                }
+
+                // Obtener estado
+                string Estado_;
+
+                if (chkdevol.Checked)
+                {
+                    Estado_ = "Devolucion";
+                }
+                else
+                {
+                    if (ddlestatus.SelectedItem == null)
+                    {
+                        MostrarMensaje("Seleccione un estado para la factura.", "warning");
+                        return;
+                    }
+
+                    Estado_ = ddlestatus.SelectedItem.Text;
+                }
+
+                // Obtener Estreg
+                string Estreg_ = string.Empty;
+
+                var valor = ctx.tcstatus.AsNoTracking()
+                    .FirstOrDefault(x => x.nombre == Estado_);
+
+                if (valor == null)
+                {
+                    MostrarMensaje("No se encontró la configuración del estado seleccionado.", "warning");
+                    return;
+                }
+
+                Estreg_ = valor.valor;
+
+                // Validar usuario
+                if (string.IsNullOrWhiteSpace(User.Identity.Name))
+                {
+                    MostrarMensaje("No fue posible identificar al usuario. Inicie sesión nuevamente.", "warning");
+                    return;
+                }
+
+                // Preparar fecha de ventanilla
+                DateTime? fechaVentanilla = null;
+
+                if (!string.IsNullOrWhiteSpace(txtFechaVentanilla.Text))
+                {
+                    DateTime fecha;
+
+                    if (!DateTime.TryParse(txtFechaVentanilla.Text.Trim(), out fecha))
+                    {
+                        MostrarMensaje("La fecha de ventanilla no tiene un formato válido.", "warning");
+                        return;
+                    }
+
+                    fechaVentanilla = fecha;
+                }
+
+
+                FacturaService servicio = new FacturaService();
+
+                bool actualizado = servicio.ActualizarFactura(idFactura, Convert.ToInt32(ddlareas.SelectedValue), Convert.ToInt32(ddlTipopago.SelectedValue),
+                    tbordpag.Text.Trim(), tbfolint.Text.Trim(), tbMotivo.Text.Trim(), Convert.ToDateTime(tbfecdev.Text.Trim()), Estado_.Trim(),
+                    Estreg_, string.IsNullOrWhiteSpace(tbfolsuj.Text) ? 0 : Convert.ToInt32(tbfolsuj.Text), User.Identity.Name.Trim(), tbcp.Text.Trim(),
+                    string.IsNullOrEmpty(ddlPartida.SelectedValue) ? 0 : Convert.ToInt32(ddlPartida.SelectedValue), string.IsNullOrEmpty(ddlNoContrato.SelectedValue) ? 0 : Convert.ToInt32(ddlNoContrato.SelectedValue),
+                    fechaVentanilla);
+
+                if (actualizado)
+                {
+                    ddlareas.SelectedIndex = 0;
+                    ddlestatus.SelectedIndex = 0;
+                    tbMotivo.Text = "";
+                    tbordpag.Text = "";
+                    tbfolint.Text = "";
+                    txtPartida.Text = "";
+                    ddlPartida.SelectedIndex = 0;
+
+                    MostrarMensaje(
+                        "La factura " + idFactura + " fue actualizada correctamente.",
+                        "success"
+                    );
+
+                    BuscarFacturas();
+
+                    Panel1.Visible = false;
+                    PanelEgreso.Visible = false;
+                }
+                else
+                {
+                    MostrarMensaje(
+                        "No fue posible actualizar la factura. Verifique que el registro exista y que su usuario esté registrado correctamente.",
+                        "warning"
+                    );
+                }
+            }
+            catch (FormatException)
+            {
+                MostrarMensaje(
+                    "Uno de los campos numéricos o de fecha contiene un valor incorrecto. Verifique la información.",
+                    "warning"
+                );
             }
             catch (Exception ex)
             {
+                // Registrar el error completo para desarrollo
                 System.Diagnostics.Debug.WriteLine(ex.ToString());
-            }
 
+                MostrarMensaje("Ocurrió un problema al actualizar la factura. No se pudo completar la operación. Contacte al administrador si el problema continúa.", "error");
+            }
         }
 
+
+        private void MostrarMensaje(string mensaje, string tipo)
+        {
+            string mensajeSeguro =
+                System.Web.HttpUtility.JavaScriptStringEncode(mensaje);
+
+            ScriptManager.RegisterClientScriptBlock(
+                this,
+                this.GetType(),
+                Guid.NewGuid().ToString(),
+                "alertame('" + mensajeSeguro + "','" + tipo + "');",
+                true
+            );
+        }
 
 
 
@@ -707,119 +645,99 @@ namespace RFinancieros_Facturas
             }
         }
 
-        //protected void BtnTermina_Click(object sender, EventArgs e)
-        //{
-        //    if (tbEgreso.Text.Trim() == "")
-        //    {
-        //        ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Es necesario se capture el egreso','info')", true);
-        //        return;
-        //    }
-
-        //    try
-        //    {
-        //        SqlConnection conectar = new ConectarSqlServer().conectarSQL();
-        //        SqlCommand cmd = new SqlCommand("[upd_captura_egreso]", conectar)
-        //        {
-        //            CommandType = CommandType.StoredProcedure
-        //        };
-        //        cmd.Parameters.AddWithValue("@id", Session["Id"]);
-        //        cmd.Parameters.AddWithValue("@egreso", tbEgreso.Text.Trim());
-        //        cmd.Parameters.AddWithValue("@usuario", tbEgreso.Text.Trim());
-        //        cmd.Parameters.AddWithValue("@idpartida", ddlPartida.SelectedValue.ToString());
-        //        cmd.Parameters.AddWithValue("@fechaVentanilla", txtFechaVentanilla.Text.Trim());
-        //        cmd.Parameters.AddWithValue("@folioSujeto", tbfolsuj.Text.Trim());
-
-        //        //cmd.Parameters.AddWithValue("@idterceros", ddlTercerosInst.SelectedValue.ToString());
-
-        //        cmd.ExecuteScalar();
-        //        conectar.Close();
-        //        ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Se ha captura el egreso al folio fiscal, exitosamente','info')", true);
-        //        Panel2.Visible = false;
-        //        Panel1.Visible = false;                
-        //        if (tbbuscar.Text.Trim() != "")
-        //        {
-        //            BuscarFacturas();
-        //        }
-        //        else
-        //        {
-        //            LlenarFacturas();
-        //        }
-        //        Panel2.Visible = false;
-        //        PanelFecha.Visible = false;
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _ = ex.Message;
-        //    }
-
-        //}
-
-
 
         protected void BtnTermina_Click(object sender, EventArgs e)
         {
-            if (tbEgreso.Text.Trim() == "")
-            {
-                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Es necesario se capture el egreso','info')", true);
-                return;
-            }
-
             try
             {
-                if (Session["Id"] == null)
-                    throw new Exception("La sesión de la factura ha expirado.");
+                // 1. Validar egreso
+                if (string.IsNullOrWhiteSpace(tbEgreso.Text))
+                {
+                    MostrarMensaje("Es necesario capturar el egreso.", "info");
+                    return;
+                }
 
-                int idFactura = Convert.ToInt32(Session["Id"]);
+                if (!int.TryParse(tbEgreso.Text.Trim(), out int egreso))
+                {
+                    MostrarMensaje("El egreso debe ser un número entero válido.", "warning");
+                    return;
+                }
 
-                int egreso = Convert.ToInt32(tbEgreso.Text.Trim());
+                // 2. Validar sesión
+                if (Session["Id"] == null ||
+                    !int.TryParse(Session["Id"].ToString(), out int idFactura))
+                {
+                    throw new Exception("La sesión de la factura ha expirado. Vuelve a seleccionar la factura.");
+                }
 
-                int idPartida = Convert.ToInt32(ddlPartida.SelectedValue);
+                // 3. Validar partida
+                if (!int.TryParse(ddlPartida.SelectedValue, out int idPartida))
+                {
+                    MostrarMensaje("Selecciona una partida válida.", "warning");
+                    return;
+                }
 
-                int folioSujeto = string.IsNullOrWhiteSpace(tbfolsuj.Text) ? 0 : Convert.ToInt32(tbfolsuj.Text);
+                // 4. Validar folio sujeto
+                int folioSujeto = 0;
 
-                //DateTime? fechaVentanilla = string.IsNullOrWhiteSpace(txtFechaVentanilla.Text) ? (DateTime?)null : Convert.ToDateTime(txtFechaVentanilla.Text.Trim());
+                if (!string.IsNullOrWhiteSpace(tbfolsuj.Text) &&
+                    !int.TryParse(tbfolsuj.Text.Trim(), out folioSujeto))
+                {
+                    MostrarMensaje("El folio sujeto debe ser un número entero válido.", "warning");
+                    return;
+                }
+
+                // 5. Validar usuario
+                string usuario = User.Identity.Name;
+
+                if (string.IsNullOrWhiteSpace(usuario))
+                {
+                    throw new Exception("No fue posible identificar al usuario que realiza la operación.");
+                }
+
 
                 FacturaService servicio = new FacturaService();
 
-                int registrosActualizados = servicio.CapturarEgreso(idFactura, egreso, User.Identity.Name.Trim(), idPartida, folioSujeto);
+                int registrosActualizados = servicio.CapturarEgreso(
+                    idFactura,
+                    egreso,
+                    usuario.Trim(),
+                    idPartida,
+                    folioSujeto
+                );
 
-                if (registrosActualizados > 0)
+                if (registrosActualizados <= 0)
                 {
-                    ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Se ha capturado el egreso al folio fiscal, exitosamente','info')", true);
-
-                    Panel2.Visible = false;
-                    Panel1.Visible = false;
-
-                    if (tbbuscar.Text.Trim() != "")
-                    {
-                        BuscarFacturas();
-                    }
-                    else
-                    {
-                        LlenarFacturas();
-                    }
-
-                    Panel2.Visible = false;
-                    PanelEgreso.Visible = false;
+                    MostrarMensaje("No se realizaron cambios. Verifica la información de la factura.", "warning");
+                    return;
                 }
+
+
+                Panel1.Visible = false;
+                Panel2.Visible = false;
+                PanelEgreso.Visible = false;
+
+                if (!string.IsNullOrWhiteSpace(tbbuscar.Text))
+                {
+                    BuscarFacturas();
+                }
+                else
+                {
+                    LlenarFacturas();
+                }
+
+                MostrarMensaje(
+                    $"El egreso se capturó correctamente. Registros actualizados: {registrosActualizados}.",
+                    "success"
+                );
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine(ex.ToString());
 
-                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "Error", "alertame('" + System.Web.HttpUtility.JavaScriptStringEncode(ex.Message) + "','error')",
-                    true
-                );
+                MostrarMensaje(ex.Message, "error");
             }
         }
-
-
-
-
-
-
-
 
 
         public bool ValidaDatos()
@@ -1175,7 +1093,7 @@ namespace RFinancieros_Facturas
                                     }
                                 }
 
-                                MostrarEgreso();
+                                MostrarControlesAdmin();
 
                                 tbEgreso.Text = consulta.Egreso.ToString();
                                 txtFechaVentanilla.Text = consulta.FechaVentanilla is null ? "" : String.Format("{0:yyyy-MM-dd}", consulta.FechaVentanilla);
