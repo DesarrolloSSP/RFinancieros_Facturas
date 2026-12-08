@@ -11,69 +11,21 @@ namespace RFinancieros_Facturas.Reportes
 {
     public partial class ReporteEgresoFechas : System.Web.UI.Page
     {
-        //protected void Page_Load(object sender, EventArgs e)
-        //{
-        //    if (!IsPostBack)
-        //    {
-
-        //        if (!User.IsInRole("Administrador"))
-        //        {
-        //            FormsAuthentication.SignOut();
-        //            Session.Abandon();
-        //            Response.Redirect(Request.RawUrl, false);
-        //            Response.Redirect("~Inicio/Login.aspx");
-        //        }
-        //        egreso.ProcessingMode = ProcessingMode.Remote;
-        //        //Le indicamos la URL donde se encuentra hospedado Reporting Services
-        //        egreso.ServerReport.ReportServerUrl = new Uri("http://10.8.3.199/reportserver");
-        //        //Le indicamos la carpeta y el Reporte que deseamos Ver
-        //        egreso.ServerReport.ReportPath = "/financieros/ListadoDeEgresoFechas";
-
-        //    }
-
-        //}
-
+        
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                egreso.ProcessingMode = ProcessingMode.Remote;
-                //Le indicamos la URL donde se encuentra hospedado Reporting Services
-                egreso.ServerReport.ReportServerUrl = new Uri("http://10.8.3.199/reportserver");
-                //Le indicamos la carpeta y el Reporte que deseamos Ver
-                egreso.ServerReport.ReportPath = "/financieros/ListadoDeEgresoFechas";
+               
 
             }
 
         }
 
-        //protected void btnVerReporte_Click(object sender, EventArgs e)
-        //{
-
-        //    string rfc = txtRfc.Text.Trim();
-        //    string fechai = txtFechaInicio.Text.Trim();
-        //    string fechaf = txtFechaFin.Text.Trim();
-        //    string idEstatus = ddlEstatus.SelectedItem.Text.Trim();
 
 
-        //    ReportParameter[] parameters = new ReportParameter[4];
-        //    parameters[0] = new ReportParameter("rfce", rfc);
-        //    parameters[1] = new ReportParameter("fechai", fechai);
-        //    parameters[2] = new ReportParameter("fechaf", fechaf);
-        //    parameters[3] = new ReportParameter("estatus", idEstatus);
 
-        //    // Configuramos el ReportViewer
-        //    egreso.ProcessingMode = ProcessingMode.Remote;
-        //    egreso.ServerReport.ReportServerUrl = new Uri("http://10.8.3.199/reportserver");  // URL de Reporting Services
-        //    egreso.ServerReport.ReportPath = "/financieros/ListadoDeEgresoFechas";  // Ruta del reporte en el servidor
-
-        //    // Asignamos los parámetros al reporte
-        //    egreso.ServerReport.SetParameters(parameters);
-
-        //    // Cargamos el reporte
-        //    egreso.ServerReport.Refresh();
-        //}
 
         protected void btnVerReporte_Click(object sender, EventArgs e)
         {
@@ -140,6 +92,9 @@ namespace RFinancieros_Facturas.Reportes
             egreso.ServerReport.SetParameters(parameters);
             egreso.ServerReport.Refresh();
         }
+
+
+      
 
     }
 }

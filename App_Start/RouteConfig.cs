@@ -14,5 +14,6 @@ namespace RFinancieros_Facturas
             //settings.AutoRedirectMode = RedirectMode.Permanent;
             //routes.EnableFriendlyUrls(settings);
         }
+
     }
 }

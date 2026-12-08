@@ -13,7 +13,7 @@ namespace RFinancieros_Facturas.Reportes
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!User.IsInRole("Administrador"))
+            if (!User.IsInRole("Administrador") && !User.IsInRole("Revisor"))
             {
                 FormsAuthentication.SignOut();
                 Session.Abandon();
