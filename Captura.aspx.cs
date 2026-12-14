@@ -98,11 +98,7 @@ namespace RFinancieros_Facturas
                 {
                     CommandType = CommandType.StoredProcedure
                 };
-                //ddlconcepto.DataSource = cmd.ExecuteReader();
-                //ddlconcepto.DataTextField = "nombre";
-                //ddlconcepto.DataValueField = "id";
-                //ddlconcepto.DataBind();
-                //ddlconcepto.Items.Insert(0, new ListItem("--Concepto--"));
+                
                 conectar.Close();
             }
             catch (Exception ex)
@@ -766,28 +762,14 @@ namespace RFinancieros_Facturas
                 return x;
             }
 
-            //if (ddlareas.SelectedIndex == 0)
-            //{
-            //    ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Es necesario se capture el área','warning')", true);
-            //    x = false;
-            //}
 
-            //if (ddlconcepto.SelectedIndex == 0)
-            //{
-            //    ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Es necesario se capture el concepto','warning')", true);
-            //    x = false;
-            //}
 
             if (tbordpag.Text.Trim() == "")
             {
                 ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Es necesario se capture la orden de pago','warning')", true);
                 x = false;
             }
-            //if (tbfolint.Text.Trim() == "")
-            //{
-            //    ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Es necesario se capture el folio interno','warning')", true);
-            //    x = false;
-            //}
+
             if (!User.IsInRole("Administrador") && Session["Estado"].ToString() == "Cancelado")
             {
                 ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "VariableRegisteration", "alertame('Este registro se encuentra cancelado, no es posible capturarlo','warning')", true);
@@ -883,7 +865,7 @@ namespace RFinancieros_Facturas
 
         protected void Rd1_CheckedChanged(object sender, EventArgs e)
         {
-            //Here
+
             try
             {
                 RadioButton selectButton = (RadioButton)sender;
@@ -989,17 +971,6 @@ namespace RFinancieros_Facturas
         }
 
 
-        protected void LimpiarSession()
-        {
-            //Session.Remove("Id");
-            //Session.Remove("Estado");
-            //Session.Remove("NoOdp");
-            //Session.Remove("Capturista");
-
-        }
-
-
-
 
         protected void gvfacturas_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -1007,7 +978,6 @@ namespace RFinancieros_Facturas
             {
                 if (e.CommandName == "VerDetalle")
                 {
-                    LimpiarSession();
 
                     int Id = int.Parse(e.CommandArgument.ToString());
 
@@ -1194,11 +1164,11 @@ namespace RFinancieros_Facturas
                     }
                 }
 
-                //PanelFecha.Visible = false;
+                
             }
             catch (Exception ex)
             {
-                // Durante desarrollo es mejor no ocultar el error.
+                
                 throw;
             }
         }
