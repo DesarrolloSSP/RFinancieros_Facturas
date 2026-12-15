@@ -31,13 +31,9 @@ namespace RFinancieros_Facturas.Reportes
 
 
 
-      public List<AuditoriaResult> ObtenerAuditoria(
-     DateTime fechaInicio,
-     DateTime fechaFin,
-     string rfc,
-     string estatus)
+        public List<AuditoriaResult> ObtenerAuditoria(DateTime fechaInicio, DateTime fechaFin, string rfc, string estatus)
         {
-          
+
 
 
             var resultados = new List<AuditoriaResult>();
@@ -47,7 +43,7 @@ namespace RFinancieros_Facturas.Reportes
             using (var conn = new SqlConnection(connString))
             using (var cmd = new SqlCommand("sel_egreso_fechas_Auditoria", conn))
             {
-                cmd.CommandTimeout = 120; 
+                cmd.CommandTimeout = 120;
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.Add("@fechai", SqlDbType.Date).Value = fechaInicio.Date;
@@ -157,7 +153,7 @@ namespace RFinancieros_Facturas.Reportes
             }
         }
 
-      
+
 
 
 
@@ -216,7 +212,7 @@ namespace RFinancieros_Facturas.Reportes
             }
 
 
-          
+
             MostrarReporte();
 
         }

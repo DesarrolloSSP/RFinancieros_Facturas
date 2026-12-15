@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Principal.Master" AutoEventWireup="true" CodeBehind="ReporteEgresoFechas.aspx.cs" Inherits="RFinancieros_Facturas.Reportes.ReporteEgresoFechas" %>
 
 
-<%@ Register Assembly="Microsoft.ReportViewer.WebForms" Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
+
 
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -29,7 +29,7 @@
             <div class="col-md-3">
                 <h5>Fecha fín</h5>
                 <asp:TextBox ID="txtFechaFin" TextMode="Date" runat="server" CssClass="form-control"></asp:TextBox>
-                <asp:RequiredFieldValidator ID="RequiredFieldValidator3" ControlToValidate="txtFechaInicio" runat="server" ErrorMessage="Fecha fín" ForeColor="Red" ValidationGroup="Save"></asp:RequiredFieldValidator>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator3" ControlToValidate="txtFechaFin" runat="server" ErrorMessage="Fecha fin" ForeColor="Red" ValidationGroup="Save"></asp:RequiredFieldValidator>
             </div>
 
             <div class="col-md-3">
@@ -48,7 +48,7 @@
         <div class="row">
             <center>
                 <div class="col-md-3">
-                    <asp:Button ID="btnVerReporte" runat="server" Text="Ver Reporte" OnClick="btnVerReporte_Click" ValidationGroup="Save" />
+                    <asp:Button ID="btnVerReporte" runat="server" Text="Descargar Excel" OnClick="btnVerReporte_Click" ValidationGroup="Save" />
                 </div>
 
                 <br />
@@ -63,21 +63,9 @@
             <asp:EntityDataSource ID="edsEstatus" runat="server" ConnectionString="name=dbFacturasFinancierosEntities" DefaultContainerName="dbFacturasFinancierosEntities" EnableFlattening="False" EnableUpdate="True" EntitySetName="tcfactura_estatus"></asp:EntityDataSource>
 
 
-            <%--<rsweb:ReportViewer ID="egreso" runat="server" Height="500" Width="500" ProcessingMode="Remote" AsyncRendering="false" KeepSessionAlive="true" SizeToReportContent="True" DocumentMapCollapsed="False" DocumentMapWidth="80%" ZoomMode="PageWidth"></rsweb:ReportViewer>--%>
 
-            <rsweb:ReportViewer
-                ID="egreso"
-                runat="server"
-                Height="500"
-                Width="500"
-                ProcessingMode="Remote"
-                AsyncRendering="false"
-                KeepSessionAlive="true"
-                SizeToReportContent="True"
-                DocumentMapCollapsed="False"
-                DocumentMapWidth="80%"
-                ZoomMode="PageWidth">
-            </rsweb:ReportViewer>
+
+
 
 
         </div>

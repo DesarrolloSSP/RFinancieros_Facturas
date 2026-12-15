@@ -154,7 +154,9 @@ namespace RFinancieros_Facturas
                         Revisor = "---",
                         Capturista = "---",
                         Egreso = null
+
                     };
+
                     ctx.tdfacturas.Add(lista1);
                 }
                 ctx.SaveChanges();
