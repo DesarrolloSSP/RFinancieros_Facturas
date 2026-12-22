@@ -13,14 +13,20 @@ namespace RFinancieros_Facturas
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!_isSqlTypesLoaded)
+
+
+            if (!Page.IsPostBack)
             {
-                SqlServerTypes.Utilities.LoadNativeAssemblies(Server.MapPath("~"));
-                _isSqlTypesLoaded = true;
+                redireccionarLogin();
             }
 
         }
 
+
+        public void redireccionarLogin()
+        {
+            HttpContext.Current.Response.Redirect("~/Inicio/Login.aspx");
+        }
 
 
 
