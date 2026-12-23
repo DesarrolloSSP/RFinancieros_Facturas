@@ -79,10 +79,10 @@ namespace RFinancieros_Facturas.Servicios
                         .ToList();
 
                     // Validar límite de registros
-                    if (facturas.Count + 1 >= 70)
+                    if (facturas.Count + 1 >= 100)
                     {
                         throw new Exception(
-                            "La operación fue cancelada: la ODP contiene 70 o más facturas.");
+                            "La operación fue cancelada: la ODP contiene 100 o más facturas.");
                     }
 
                     // Actualizar FolioSujeto de las relacionadas
@@ -146,11 +146,11 @@ namespace RFinancieros_Facturas.Servicios
                     facturas.Add(facturaSeleccionada);
                 }
 
-                // Protección: no permitir 70 o más registros
-                if (facturas.Count >= 70)
+                // Protección: no permitir 100 o más registros
+                if (facturas.Count >= 100)
                 {
                     throw new Exception(
-                        "La operación fue cancelada: la ODP contiene 70 o más facturas.");
+                        "La operación fue cancelada: la ODP contiene 100 o más facturas.");
                 }
 
                 // Actualizar las facturas encontradas
